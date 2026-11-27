@@ -12,7 +12,8 @@ modules = [
      "Equity/Project IRR, DSCR·LLCR, LCOE, 민감도, Excel 내보내기"),
     ("✅", "LBO · 3-Statement · DCF", "Sources & Uses, 대차가 맞는 3-Statement, 의무상환·cash sweep, "
      "IRR·MOIC·가치창출 분해, DCF 교차검증, Excel 내보내기, 투자심의 요약(Word) 자동 생성"),
-    ("🔜", "진술보장보험(W&I) 계산기", "보상한도·자기부담금·보험료가 거래가격과 매수인 손실에 주는 영향 시뮬레이션"),
+    ("✅", "진술보장보험(W&I) 계산기", "보험 없음 / W&I+분담 / Clean exit 세 구조의 매수인·매도인·보험사 부담을 몬테카를로로 비교, "
+     "꼬리 위험(VaR)과 Clean exit 가격 조정 근거, 계약 검토 샘플 조건 연동"),
     ("✅", "투자계약 검토 (LLM PoC)", "SPA 18개 핵심 조항(진술보장·한도·청구기간·MAC·W&I 등)을 규칙 기반 + Claude 구조화 출력으로 "
      "매수인 관점 검토, 조항 간 상호작용 위험과 협상 포인트, Word 보고서"),
     ("🔜", "해상풍력·ESS 월간 리서치", "전력거래소 SMP·REC 공공데이터 기반 자동 리포트"),
@@ -23,6 +24,7 @@ for status, name, desc in modules:
 st.page_link("views/offshore_wind_pf.py", label="해상풍력 PF 모델 열기 →", icon="🌊")
 st.page_link("views/lbo_dcf.py", label="LBO · DCF · 투자심의 열기 →", icon="🏭")
 st.page_link("views/contract_review.py", label="투자계약 검토 (LLM) 열기 →", icon="⚖️")
+st.page_link("views/wi_calculator.py", label="W&I 보험 계산기 열기 →", icon="🛡️")
 
 st.divider()
 st.caption(

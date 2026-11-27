@@ -17,7 +17,7 @@
 |---|---|---|
 | ✅ | **해상풍력 PF 모델** | 목표 DSCR 기준 원리금 조각화(sculpting), 차입비율 한도, 법인세·이월결손금, Equity/Project IRR, DSCR·LLCR, LCOE, 민감도, Excel 내보내기 |
 | ✅ | **LBO · 3-Statement · DCF** | Sources & Uses, 대차가 맞는 3-Statement, 의무상환·cash sweep, IRR·MOIC·가치창출 분해, DCF 교차검증, Excel 내보내기, **투자심의 요약(Word) 자동 생성** |
-| 🔜 | 진술보장보험(W&I) 계산기 | 보상한도·자기부담금·보험료가 거래가격과 매수인 손실에 주는 영향 |
+| ✅ | **진술보장보험(W&I) 계산기** | 보험 없음 / W&I+분담 / Clean exit 세 구조의 부담을 몬테카를로로 비교, 꼬리 위험(VaR)·Clean exit 가격 조정 근거, 부담 주체 표 Excel 수식 |
 | ✅ | **투자계약 검토 (LLM PoC)** | SPA 18개 핵심 조항을 규칙 기반 + Claude 구조화 출력으로 매수인 관점 검토, 조항 간 상호작용 위험·협상 포인트, Word 보고서 |
 | 🔜 | 해상풍력·ESS 월간 리서치 | 전력거래소 SMP·REC 공공데이터 기반 자동 리포트 |
 
@@ -63,6 +63,15 @@ PDF·DOCX·TXT ─▶ 조항 분할 ─▶ ① 규칙 기반 1차 검토 (키워
 - 운영: 소유자 키(Secrets, 세션당 횟수·길이 제한) 또는 사용자 본인 키(BYOK)
 
 자세한 설계: [`docs/CONTRACT_REVIEW_GUIDE.md`](docs/CONTRACT_REVIEW_GUIDE.md)
+
+## 진술보장보험(W&I) 계산기 — 무엇을 보여주나
+
+- 같은 손실 시나리오(포아송 건수 × 로그정규 규모)에서 **보험 없음 / W&I + 자기부담금 분담 / W&I + Clean exit** 비교
+- 평균 비용(보험료 + 기대 손실)과 **꼬리 위험(95·99% VaR, 초과확률)** 을 함께 표시 — W&I는 꼬리 위험을 넘기는 상품
+- Clean exit로 매도인이 덜어내는 기대 부담 = 매수인의 **가격 조정 요구 근거**
+- W&I 면책 유형(인지 사항·환경 등)은 특별손해배상으로만 회수 — 계약 검토 모듈과 연결(샘플 SPA 조건 자동 추출)
+
+자세한 방법론: [`docs/WI_GUIDE.md`](docs/WI_GUIDE.md)
 
 ## 로컬 실행
 
@@ -115,6 +124,7 @@ views/                    # 화면: 홈, 해상풍력 PF, LBO·DCF
 dealab/pf/                # PF 계산 엔진(순수 Python) · 수식 기반 Excel
 dealab/lbo/               # LBO·3-Statement·DCF 엔진 · Excel · 투자심의 요약(Word)
 dealab/contract/          # 계약 검토: 규칙 엔진 · Claude 구조화 검토 · Word 보고서 · 가상 샘플
+dealab/wi/                # W&I 계산기: 손실 배분 · 몬테카를로 · Excel
 docs/                     # 방법론 가이드 (교육자료)
 tests/                    # pytest + Excel 재계산 검증
 ```
