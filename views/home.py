@@ -10,7 +10,8 @@ st.subheader("모듈")
 modules = [
     ("✅", "해상풍력 PF 모델", "목표 DSCR 기준 원리금 조각화(sculpting), 차입비율 한도, 법인세·결손금, "
      "Equity/Project IRR, DSCR·LLCR, LCOE, 민감도, Excel 내보내기"),
-    ("🔜", "LBO · DCF · 3-Statement", "인수금융 구조, IRR·회수기간, 투자심의 요약 자동 생성"),
+    ("✅", "LBO · 3-Statement · DCF", "Sources & Uses, 대차가 맞는 3-Statement, 의무상환·cash sweep, "
+     "IRR·MOIC·가치창출 분해, DCF 교차검증, Excel 내보내기, 투자심의 요약(Word) 자동 생성"),
     ("🔜", "진술보장보험(W&I) 계산기", "보상한도·자기부담금·보험료가 거래가격과 매수인 손실에 주는 영향 시뮬레이션"),
     ("🔜", "LLM 투자계약 검토 PoC", "SPA·주주간계약의 진술보장·손해배상·MAC·Drag/Tag 조항 추출과 위험도 표시"),
     ("🔜", "해상풍력·ESS 월간 리서치", "전력거래소 SMP·REC 공공데이터 기반 자동 리포트"),
@@ -19,6 +20,7 @@ for status, name, desc in modules:
     st.markdown(f"{status} **{name}** — {desc}")
 
 st.page_link("views/offshore_wind_pf.py", label="해상풍력 PF 모델 열기 →", icon="🌊")
+st.page_link("views/lbo_dcf.py", label="LBO · DCF · 투자심의 열기 →", icon="🏭")
 
 st.divider()
 st.caption(

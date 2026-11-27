@@ -5,6 +5,8 @@
 
 *Open-source financial models and deal-review tools for infrastructure & energy investing — interactive web app with formula-driven Excel export.*
 
+### 👉 웹앱 바로 쓰기: **[infra-deal-lab-bryan.streamlit.app](https://infra-deal-lab-bryan.streamlit.app/)**
+
 > ⚠️ 모든 수치는 교육·참고용 **가상 예시**이며 투자 권유나 자문이 아닙니다.
 
 ---
@@ -14,7 +16,7 @@
 | 상태 | 모듈 | 내용 |
 |---|---|---|
 | ✅ | **해상풍력 PF 모델** | 목표 DSCR 기준 원리금 조각화(sculpting), 차입비율 한도, 법인세·이월결손금, Equity/Project IRR, DSCR·LLCR, LCOE, 민감도, Excel 내보내기 |
-| 🔜 | LBO · DCF · 3-Statement | 인수금융 구조, IRR·회수기간, 투자심의 요약 자동 생성 |
+| ✅ | **LBO · 3-Statement · DCF** | Sources & Uses, 대차가 맞는 3-Statement, 의무상환·cash sweep, IRR·MOIC·가치창출 분해, DCF 교차검증, Excel 내보내기, **투자심의 요약(Word) 자동 생성** |
 | 🔜 | 진술보장보험(W&I) 계산기 | 보상한도·자기부담금·보험료가 거래가격과 매수인 손실에 주는 영향 |
 | 🔜 | LLM 투자계약 검토 PoC | SPA·주주간계약 핵심 조항 추출과 위험도 표시 |
 | 🔜 | 해상풍력·ESS 월간 리서치 | 전력거래소 SMP·REC 공공데이터 기반 자동 리포트 |
@@ -32,6 +34,20 @@
 - **검증**: Excel 수식을 LibreOffice로 재계산해 Python 결과와 비교 — Equity IRR·DSCR·LLCR·LCOE 오차 < 1e-9
 
 자세한 방법론: [`docs/PF_MODEL_GUIDE.md`](docs/PF_MODEL_GUIDE.md)
+
+## LBO · 3-Statement · DCF — 무엇을 계산하나
+
+```
+Sources & Uses ─▶ 손익 ─▶ 현금흐름 ─▶ 부채 상환(의무상환 + cash sweep) ─▶ 재무상태표(매년 대차 검증)
+                         회수(Exit EV − 순차입금) ─▶ IRR · MOIC · 가치창출 분해
+                         무차입 FCF ─▶ DCF(영구성장 / Exit 배수) ─▶ 인수가 교차검증 ─▶ 투자심의 요약(Word)
+```
+
+- 이자는 기초잔액 기준 → 순환참조 없이 **부채 스케줄까지 전부 Excel 수식**
+- 가치창출 분해: EBITDA 성장 / 배수 변화 / 순차입금 감소 / 수수료 (합계 = 지분가치 증가, 테스트로 검증)
+- 투자심의 요약: 핵심 지표·S&U·재무전망·민감도 표와 **규칙 기반 검토 포인트**(배수 확대 의존도, 마진 가정, 레버리지, 잔존가치 비중, DCF 대비 프리미엄) + 실사 체크리스트
+
+자세한 방법론: [`docs/LBO_DCF_GUIDE.md`](docs/LBO_DCF_GUIDE.md)
 
 ## 로컬 실행
 
@@ -52,6 +68,14 @@ inp = PFInputs(capacity_mw=500, capex_per_mw=42, contract_price=175, target_dscr
 res = run_model(inp)
 print(res.kpis["equity_irr"], res.kpis["min_dscr"], res.sizing_constraint)
 build_workbook(inp, res).save("pf_model.xlsx")
+
+from dealab.lbo import LBOInputs, run_lbo
+from dealab.lbo.memo import build_memo
+
+deal = LBOInputs(entry_multiple=9.0, senior_multiple=3.5, sub_multiple=1.0)
+r = run_lbo(deal)
+print(r.returns["irr"], r.returns["moic"], r.dcf["ev_gordon"])
+build_memo(deal, r, author="최병열").save("IC_memo.docx")
 ```
 
 테스트:
@@ -71,10 +95,10 @@ pytest -q      # LibreOffice가 있으면 Excel 수식 재계산 검증까지 �
 
 ```
 streamlit_app.py          # 웹앱 진입점 (멀티페이지)
-views/                    # 화면: 홈, 해상풍력 PF
-dealab/pf/model.py        # 계산 엔진 (순수 Python, 의존성 없음)
-dealab/pf/excel.py        # 수식 기반 Excel 생성
-docs/PF_MODEL_GUIDE.md    # 방법론 가이드 (교육자료)
+views/                    # 화면: 홈, 해상풍력 PF, LBO·DCF
+dealab/pf/                # PF 계산 엔진(순수 Python) · 수식 기반 Excel
+dealab/lbo/               # LBO·3-Statement·DCF 엔진 · Excel · 투자심의 요약(Word)
+docs/                     # 방법론 가이드 (교육자료)
 tests/                    # pytest + Excel 재계산 검증
 ```
 
