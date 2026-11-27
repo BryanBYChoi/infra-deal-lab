@@ -18,7 +18,7 @@
 | ✅ | **해상풍력 PF 모델** | 목표 DSCR 기준 원리금 조각화(sculpting), 차입비율 한도, 법인세·이월결손금, Equity/Project IRR, DSCR·LLCR, LCOE, 민감도, Excel 내보내기 |
 | ✅ | **LBO · 3-Statement · DCF** | Sources & Uses, 대차가 맞는 3-Statement, 의무상환·cash sweep, IRR·MOIC·가치창출 분해, DCF 교차검증, Excel 내보내기, **투자심의 요약(Word) 자동 생성** |
 | 🔜 | 진술보장보험(W&I) 계산기 | 보상한도·자기부담금·보험료가 거래가격과 매수인 손실에 주는 영향 |
-| 🔜 | LLM 투자계약 검토 PoC | SPA·주주간계약 핵심 조항 추출과 위험도 표시 |
+| ✅ | **투자계약 검토 (LLM PoC)** | SPA 18개 핵심 조항을 규칙 기반 + Claude 구조화 출력으로 매수인 관점 검토, 조항 간 상호작용 위험·협상 포인트, Word 보고서 |
 | 🔜 | 해상풍력·ESS 월간 리서치 | 전력거래소 SMP·REC 공공데이터 기반 자동 리포트 |
 
 ## 해상풍력 PF 모델 — 무엇을 계산하나
@@ -48,6 +48,21 @@ Sources & Uses ─▶ 손익 ─▶ 현금흐름 ─▶ 부채 상환(의무상�
 - 투자심의 요약: 핵심 지표·S&U·재무전망·민감도 표와 **규칙 기반 검토 포인트**(배수 확대 의존도, 마진 가정, 레버리지, 잔존가치 비중, DCF 대비 프리미엄) + 실사 체크리스트
 
 자세한 방법론: [`docs/LBO_DCF_GUIDE.md`](docs/LBO_DCF_GUIDE.md)
+
+## 투자계약 검토 (LLM PoC) — 어떻게 동작하나
+
+```
+PDF·DOCX·TXT ─▶ 조항 분할 ─▶ ① 규칙 기반 1차 검토 (키워드·숫자 추출, 즉시·무료)
+                          └▶ ② Claude 정밀 검토 (forced tool call → 18개 항목 JSON, 원문 인용·조항 번호)
+                                ─▶ 규칙 vs LLM 비교 ─▶ Word 보고서 / JSON
+```
+
+- 매수인 관점 18개 항목: 진술보장 범위·지식한정·한도·바스켓·청구기간·특별손해배상·인지 사항 배제·MAC·Financing out·가격조정·W&I 등
+- 계약서는 `<contract>` 데이터로만 취급(프롬프트 인젝션 방지), 모든 판단에 원문 인용 요구
+- 샘플: 매수인에게 불리한 조항 조합을 일부러 넣은 **가상** 주식매매계약서
+- 운영: 소유자 키(Secrets, 세션당 횟수·길이 제한) 또는 사용자 본인 키(BYOK)
+
+자세한 설계: [`docs/CONTRACT_REVIEW_GUIDE.md`](docs/CONTRACT_REVIEW_GUIDE.md)
 
 ## 로컬 실행
 
@@ -90,6 +105,7 @@ pytest -q      # LibreOffice가 있으면 Excel 수식 재계산 검증까지 �
 1. [share.streamlit.io](https://share.streamlit.io)에 GitHub 계정으로 로그인
 2. **Create app** → 저장소 `BryanBYChoi/infra-deal-lab`, 브랜치 `main`, 파일 `streamlit_app.py`
 3. **Deploy** — 이후 `main`에 push할 때마다 자동 재배포
+4. (계약 검토 LLM용, 선택) App settings → **Secrets**에 [`.streamlit/secrets.toml.example`](.streamlit/secrets.toml.example) 형식으로 `ANTHROPIC_API_KEY` 입력
 
 ## 구조
 
@@ -98,6 +114,7 @@ streamlit_app.py          # 웹앱 진입점 (멀티페이지)
 views/                    # 화면: 홈, 해상풍력 PF, LBO·DCF
 dealab/pf/                # PF 계산 엔진(순수 Python) · 수식 기반 Excel
 dealab/lbo/               # LBO·3-Statement·DCF 엔진 · Excel · 투자심의 요약(Word)
+dealab/contract/          # 계약 검토: 규칙 엔진 · Claude 구조화 검토 · Word 보고서 · 가상 샘플
 docs/                     # 방법론 가이드 (교육자료)
 tests/                    # pytest + Excel 재계산 검증
 ```
