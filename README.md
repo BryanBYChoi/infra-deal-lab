@@ -19,7 +19,7 @@
 | ✅ | **LBO · 3-Statement · DCF** | Sources & Uses, 대차가 맞는 3-Statement, 의무상환·cash sweep, IRR·MOIC·가치창출 분해, DCF 교차검증, Excel 내보내기, **투자심의 요약(Word) 자동 생성** |
 | ✅ | **진술보장보험(W&I) 계산기** | 보험 없음 / W&I+분담 / Clean exit 세 구조의 부담을 몬테카를로로 비교, 꼬리 위험(VaR)·Clean exit 가격 조정 근거, 부담 주체 표 Excel 수식 |
 | ✅ | **투자계약 검토 (LLM PoC)** | SPA 18개 핵심 조항을 규칙 기반 + Claude 구조화 출력으로 매수인 관점 검토, 조항 간 상호작용 위험·협상 포인트, Word 보고서 |
-| 🔜 | 해상풍력·ESS 월간 리서치 | 전력거래소 SMP·REC 공공데이터 기반 자동 리포트 |
+| ✅ | **해상풍력·ESS 리서치 노트** | 정책·입찰·전력시장 동향 정기 노트(마크다운 아카이브), 본문 안에서 PF 모델과 연결해 입찰가·CAPEX별 Equity IRR 확인, 뉴스레터·블로그 발행용 내보내기 |
 
 ## 해상풍력 PF 모델 — 무엇을 계산하나
 
@@ -73,6 +73,15 @@ PDF·DOCX·TXT ─▶ 조항 분할 ─▶ ① 규칙 기반 1차 검토 (키워
 
 자세한 방법론: [`docs/WI_GUIDE.md`](docs/WI_GUIDE.md)
 
+## 해상풍력·ESS 리서치 노트
+
+- `research/notes/*.md` 한 파일이 한 호 — front matter(제목·날짜·호수·태그·요약) + 마크다운 본문
+- 본문에 `<!-- chart:이름 -->`, `<!-- model -->` 표시를 넣으면 차트와 PF 모델 시나리오가 그 자리에 표시
+- 입찰가(상한가 대비 할인율) × CAPEX별 Equity IRR·부채·DSCR, 목표 IRR을 지키는 최대 할인율 계산
+- 산업·정책 분석만 다루고 종목 매수·매도 의견은 쓰지 않음(유사투자자문 해당 방지)
+
+작성·배포 방법: [`docs/RESEARCH_NOTES_GUIDE.md`](docs/RESEARCH_NOTES_GUIDE.md)
+
 ## 로컬 실행
 
 ```bash
@@ -125,6 +134,9 @@ dealab/pf/                # PF 계산 엔진(순수 Python) · 수식 기반 Exc
 dealab/lbo/               # LBO·3-Statement·DCF 엔진 · Excel · 투자심의 요약(Word)
 dealab/contract/          # 계약 검토: 규칙 엔진 · Claude 구조화 검토 · Word 보고서 · 가상 샘플
 dealab/wi/                # W&I 계산기: 손실 배분 · 몬테카를로 · Excel
+dealab/research/          # 리서치 노트 로더 · 노트↔PF 모델 시나리오 · 발행용 내보내기
+research/notes/           # 리서치 노트 원문 (1호 = 1파일)
+research/data/            # 노트 차트 데이터(CSV)
 docs/                     # 방법론 가이드 (교육자료)
 tests/                    # pytest + Excel 재계산 검증
 ```

@@ -9,5 +9,6 @@ pages = [
     st.Page("views/lbo_dcf.py", title="LBO · DCF · 투자심의", icon="🏭", url_path="lbo_dcf"),
     st.Page("views/contract_review.py", title="투자계약 검토 (LLM)", icon="⚖️", url_path="contract_review"),
     st.Page("views/wi_calculator.py", title="W&I 보험 계산기", icon="🛡️", url_path="wi_calculator"),
+    st.Page("views/research_notes.py", title="해상풍력·ESS 리서치 노트", icon="📰", url_path="research_notes"),
 ]
 st.navigation(pages).run()
