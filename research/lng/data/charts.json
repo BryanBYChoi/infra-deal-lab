@@ -1,0 +1,14 @@
+{
+  "qatar_lng_loadings": {
+    "title": "카타르 LNG 월간 선적 건수 (2026년)",
+    "unit": "건",
+    "kind": "bar",
+    "source": "Kpler 선적 집계, The National 보도(2026.11.27). 11월은 27일까지 누계. 개전 전 월 수출량은 650만 톤 이상"
+  },
+  "us_lng_exports_2026_11": {
+    "title": "미국 LNG 수출 행선지별 (2026년 11월, 잠정)",
+    "unit": "백만 톤",
+    "kind": "bar",
+    "source": "LSEG 선박추적 잠정치, Reuters 보도(2026.12.1). 합계 12.06백만 톤(월간 사상 최대), 기타는 합계에서 유럽·아시아를 뺀 값"
+  }
+}
