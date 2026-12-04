@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from dealab.research import NoteError, all_tags, filter_notes  # noqa: E402
 from dealab.research.lng import (  # noqa: E402
-    LNG_DATA_DIR, LNG_DISCLAIMER, book_memo_archive, lng_newsletter_markdown, load_lng_notes,
+    LNG_DATA_DIR, LNG_DISCLAIMER, book_memo_archive, chapter_archive, lng_newsletter_markdown, load_lng_notes,
 )
 
 BLUE = "#257de0"
@@ -41,9 +41,12 @@ with st.sidebar:
         st.stop()
     pick = st.radio("호 선택", range(len(shown)), format_func=lambda i: shown[i].label, key="lng_pick")
     st.caption(f"전체 {len(NOTES)}호 · 표시 {len(shown)}호")
-    st.download_button("📚 개정 메모 누적본 내려받기", book_memo_archive(NOTES),
-                       file_name="LNG밸류체인_개정메모_누적본.md", mime="text/markdown",
-                       help="모든 호의 '『LNG 밸류체인』 개정 메모'를 발간 순서대로 모은 파일입니다.")
+    st.download_button("📚 개정 메모 장별 누적본", chapter_archive(NOTES),
+                       file_name="LNG밸류체인_개정메모_장별누적본.md", mime="text/markdown",
+                       help="모든 호의 개정 메모를 책의 장(I~V, VI 신설 후보) 순서로 모은 파일입니다.")
+    st.download_button("🗂️ 개정 메모 호별 누적본", book_memo_archive(NOTES),
+                       file_name="LNG밸류체인_개정메모_호별누적본.md", mime="text/markdown",
+                       help="모든 호의 개정 메모를 발간 순서대로 모은 파일입니다.")
 
 note = shown[pick]
 st.subheader(note.title)

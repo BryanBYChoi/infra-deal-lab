@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from dealab.research import parse_note  # noqa: E402
 from dealab.research.lng import (  # noqa: E402
-    BOOK_SECTION, LNG_DATA_DIR, book_memo, book_memo_archive, lng_newsletter_markdown, load_lng_notes,
+    BOOK_CHAPTERS, BOOK_SECTION, LNG_DATA_DIR, book_memo, book_memo_archive, chapter_archive,
+    memo_by_chapter, lng_newsletter_markdown, load_lng_notes,
 )
 
 
@@ -38,6 +39,26 @@ def test_book_memo_and_archive():
     assert memo == "- 해상운송: 메모" and "출처" not in memo
     arc = book_memo_archive([n])
     assert arc.startswith("# ") and "Vol.7" in arc and "메모" in arc
+
+
+def test_memo_uses_book_chapters():
+    for n in load_lng_notes():
+        chapters = memo_by_chapter(n)
+        assert chapters, f"{n.slug}: 개정 메모는 ### 장 제목으로 나눠야 합니다"
+        unknown = [t for t in chapters if t not in BOOK_CHAPTERS]
+        assert not unknown, f"{n.slug}: BOOK_CHAPTERS에 없는 장 제목 {unknown}"
+
+
+def test_chapter_archive():
+    text = ("---\ntitle: t\ndate: 2026-12-04\nissue: 3\ntags: LNG\nsummary: s\n---\n" + BOOK_SECTION + "\n\n"
+            f"### {BOOK_CHAPTERS[2]}\n\n- 【사례】 카타르 메모\n  이어지는 줄\n- 【수치】 둘째\n\n"
+            f"### {BOOK_CHAPTERS[0]}\n\n- 【수치】 미국 메모\n\n## 출처\n- x\n")
+    n = parse_note(text, "t")
+    arc = chapter_archive([n])
+    assert arc.index(BOOK_CHAPTERS[0]) < arc.index(BOOK_CHAPTERS[2]) < arc.index(BOOK_CHAPTERS[5])
+    assert "- 【사례】 카타르 메모\n  이어지는 줄 (Vol.3, 2026.12.04)" in arc
+    assert "- 【수치】 둘째 (Vol.3, 2026.12.04)" in arc
+    assert "아직 쌓인 메모가 없습니다" in arc
 
 
 def test_lng_newsletter():
