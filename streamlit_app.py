@@ -11,5 +11,6 @@ pages = [
     st.Page("views/wi_calculator.py", title="W&I 보험 계산기", icon="🛡️", url_path="wi_calculator"),
     st.Page("views/research_notes.py", title="해상풍력·ESS 리서치 노트", icon="📰", url_path="research_notes"),
     st.Page("views/lng_notes.py", title="LNG 밸류체인 리서치 노트", icon="🚢", url_path="lng_notes"),
+    st.Page("views/shipbuilding_reports.py", title="조선·해양방산 리서치 리포트", icon="⚓", url_path="shipbuilding_reports"),
 ]
 st.navigation(pages).run()

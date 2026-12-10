@@ -20,6 +20,8 @@ modules = [
      "입찰가·CAPEX별 지분수익률을 바로 확인, 뉴스레터·블로그 발행용 마크다운 내보내기"),
     ("✅", "LNG 밸류체인 리서치 노트", "생산·액화, 해상운송·조선, 터미널·유통, LNG 벙커링, 연료 규제 동향을 격주로 정리. "
      "호마다 『LNG 밸류체인』 개정 메모를 쌓고 누적본으로 내려받기"),
+    ("✅", "조선·해양방산 리서치 리포트", "한국·세계 조선 수주·선가·수주잔량과 해군 함정·방산 사업 동향을 격주로 정리, "
+     "월간 요약 내려받기"),
 ]
 for status, name, desc in modules:
     st.markdown(f"{status} **{name}** — {desc}")
@@ -30,6 +32,7 @@ st.page_link("views/contract_review.py", label="투자계약 검토 (LLM) 열기
 st.page_link("views/wi_calculator.py", label="W&I 보험 계산기 열기 →", icon="🛡️")
 st.page_link("views/research_notes.py", label="해상풍력·ESS 리서치 노트 열기 →", icon="📰")
 st.page_link("views/lng_notes.py", label="LNG 밸류체인 리서치 노트 열기 →", icon="🚢")
+st.page_link("views/shipbuilding_reports.py", label="조선·해양방산 리서치 리포트 열기 →", icon="⚓")
 
 st.divider()
 st.caption(
