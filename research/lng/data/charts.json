@@ -10,5 +10,23 @@
     "unit": "백만 톤",
     "kind": "bar",
     "source": "LSEG 선박추적 잠정치, Reuters 보도(2026.12.1). 합계 12.06백만 톤(월간 사상 최대), 기타는 합계에서 유럽·아시아를 뺀 값"
+  },
+  "eu_gas_storage_2026_q4": {
+    "title": "EU 가스 저장률 (2026년 11~12월)",
+    "unit": "%",
+    "kind": "bar",
+    "source": "GIE AGSI+, JOGMEC 주간 정리(Global LNG Hub, 2026.12.7·12.16). 12월 11일 기준 5년 평균보다 크게 낮음"
+  },
+  "lng_charter_rates_2026_12": {
+    "title": "LNG선 운임·용선료 (2026년 12월 11일)",
+    "unit": "달러/일",
+    "kind": "bar",
+    "source": "Baltic Exchange 평가, ShipUniverse 보도(2026.12.15). Spark 등 다른 기관 평가와는 수치가 다를 수 있음"
+  },
+  "lng_carrier_orders_2026_by_country": {
+    "title": "2026년 대형 LNG선 발주 국가별 수주 (12월 9일 기준)",
+    "unit": "척",
+    "kind": "bar",
+    "source": "Korea JoongAng Daily 보도(2026.12.9). 전 세계 95척, 한화오션 10척 계약 반영"
   }
 }
