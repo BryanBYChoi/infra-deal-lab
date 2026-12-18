@@ -22,6 +22,8 @@ modules = [
      "호마다 『LNG 밸류체인』 개정 메모를 쌓고 누적본으로 내려받기"),
     ("✅", "조선·해양방산 리서치 리포트", "한국·세계 조선 수주·선가·수주잔량과 해군 함정·방산 사업 동향을 격주로 정리, "
      "월간 요약 내려받기"),
+    ("✅", "인용생성기", "LNG·조선방산 리포트의 출처를 학술지 각주·참고문헌 형식(국내→외국, 앞의 글 처리)으로 변환, "
+     "주소·날짜·제목 누락과 2차 인용 점검, 주소 연결 확인, DOI로 외국 논문 서지 조회"),
 ]
 for status, name, desc in modules:
     st.markdown(f"{status} **{name}** — {desc}")
@@ -33,6 +35,7 @@ st.page_link("views/wi_calculator.py", label="W&I 보험 계산기 열기 →", 
 st.page_link("views/research_notes.py", label="해상풍력·ESS 리서치 노트 열기 →", icon="📰")
 st.page_link("views/lng_notes.py", label="LNG 밸류체인 리서치 노트 열기 →", icon="🚢")
 st.page_link("views/shipbuilding_reports.py", label="조선·해양방산 리서치 리포트 열기 →", icon="⚓")
+st.page_link("views/citations.py", label="인용생성기 열기 →", icon="📚")
 
 st.divider()
 st.caption(
